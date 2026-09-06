@@ -27,9 +27,17 @@ names to the project):
 - **`overview.md`** — what the project is, its scope/content policy, and a
   file-by-file layout of the repository.
 - **`conventions.md`** — how the project's documents and code are structured
-  and formatted: naming, entry format, ordering rules, style rules.
+  and formatted: naming, entry format, ordering rules, style rules, and the
+  ADR convention: the format is `adr/0000-adr-format.md` and the workflow
+  `spec/skills/adr_tracking.md`; every new decision with real alternatives
+  gets a numbered ADR at decision time.
 - **`plan.md`** — the open-task list (fixed location used by the copied
   workflow files; see step 3).
+- **`index.md`** — the catalog: every spec doc with a one-line description
+  and a recommended reading order; `AGENTS.md` points at it.
+- **`adr/`** — architecture decision records, one file per decision
+  (`NNNN-short-title.md`); `0000-adr-format.md` documents the format and
+  `conventions.md` the rule to record decisions there.
 - **Planned docs** (reference them from `AGENTS.md` as "planned but not yet
   written"): `contribution.md` for the contribution workflow and `tooling.md`
   for build/CI behavior. Until they exist, point agents at the repo's
@@ -37,15 +45,17 @@ names to the project):
 
 ### 3. Copy the Workflow Files
 
-The companion files `task_tracking.md`, `report_tracking.md`, and `work.md`
-sit in the same directory as this prompt. Obtain them the same way you
-obtained this prompt: if it was given as a local file, copy from that
-directory; if it was fetched from a URL, fetch each companion from the
-same URL, replacing this prompt's filename with the companion's. Copy all
-three into the new project's `spec/skills/` (create the directory) verbatim.
+The companion files `task_tracking.md`, `report_tracking.md`, `work.md`,
+and `adr_tracking.md` sit in the same directory as this prompt. Obtain
+them the same way you obtained this prompt: if it was given as a local
+file, copy from that directory; if it was fetched from a URL, fetch each
+companion from the same URL, replacing this prompt's filename with the
+companion's. Copy all four into the new project's `spec/skills/` (create
+the directory) verbatim.
 
 These files define the day-to-day workflow and use fixed locations: the
-plan document `spec/docs/plan.md` and the reports under `spec/report/`.
+plan document `spec/docs/plan.md`, the reports under `spec/report/`, and
+the architecture decision records under `spec/docs/adr/`.
 Do not rename the files or the locations they reference.
 
 ### 4. Write `AGENTS.md` at the Root
@@ -53,9 +63,9 @@ Do not rename the files or the locations they reference.
 Keep it short. State the repo purpose in one line, then list the `spec/docs/`
 files with a one-line description of what each covers, and instruct agents to
 read them before working. Also list the `spec/skills/` workflow files
-(`work.md`, `task_tracking.md`, `report_tracking.md`) and instruct agents to
-read them. Mention planned docs and where to find the authoritative rules
-until they exist.
+(`work.md`, `task_tracking.md`, `report_tracking.md`, `adr_tracking.md`) and
+instruct agents to read them. Mention planned docs and where to find the
+authoritative rules until they exist.
 
 ## Docs and Implementation Sync
 

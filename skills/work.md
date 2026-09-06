@@ -4,6 +4,7 @@ Study documents inside `spec/docs/` directory, this is collection of documents
 describing the current project.
 Read `spec/skills/task_tracking.md`.
 Read `spec/skills/report_tracking.md`.
+Read `spec/skills/adr_tracking.md`.
 The user may give you an ad-hoc task directly (work not listed in
 `spec/docs/plan.md`). If the user has not instructed you on what task to
 work, select one yourself from `spec/docs/plan.md` (the highest-priority
@@ -15,6 +16,10 @@ After task is done do these aciton (in this very order):
 - perform final checks (see below)
 - create new report file (see `report_tracking.md`); for a task taken from
   `spec/docs/plan.md`, the report archives its record
+- reconcile report markers (see `report_tracking.md`): run
+  `grep -rn "\[open\]|\[needs-decision\]" spec/report/` and mark `[acted]`
+  any item this work resolved, appending a one-line note; the reported set
+  must contain only items that are genuinely still open or undecided
 - if the task came from `spec/docs/plan.md`, remove its record from the plan
 - make a new github commit, in commit message describe what you have done
 
@@ -35,3 +40,13 @@ owner decision needed), present the situation to the user and continue per
 their direction. Do not write any failure files and do not change the
 task's status; a task leaves `spec/docs/plan.md` only when its work is
 complete and committed.
+
+## Documentation Sync
+
+This project is documentation-driven: the `spec/docs/` documents describe
+the intended design. At the commit/finish point of any task you MUST:
+check whether the work made any document stale or inaccurate, update any
+stale document in the same change so the docs never lag behind the
+implementation, and ask the owner in plain text when a mismatch is
+ambiguous (for example, when it is unclear whether the code or the
+document reflects the intended behavior). Do not guess.

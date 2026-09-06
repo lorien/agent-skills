@@ -36,9 +36,16 @@ suggestion categories (no archived-record section).
 Item markers: `[open]` not yet addressed, `[acted]` already handled
 (append a one-line note), `[needs-decision]` requires an owner decision.
 
-When an `[open]` item is addressed or a `[needs-decision]` item is
-decided, update the source report's marker (append a one-line note) — the
-report file is the only place a status lives.
+Resolving an item is part of the resolving task, not a follow-up: when
+work addresses an `[open]` item or an owner decision settles a
+`[needs-decision]` item, update the source report's marker to `[acted]`
+(append a one-line note naming the resolution) in the **same commit**
+as the resolving work. The report file is the only place a status
+lives; resolving a task's own report is not enough — the originating
+report must be marked too. This is mandatory and is verified before the
+final commit (see `work.md`): the set reported by
+`grep -rn "\[open\]|\[needs-decision\]" spec/report/` must contain only
+items that are genuinely still open or undecided.
 
 There is no roll-up file: the set of still-open items is derived from the
 reports themselves, e.g.
