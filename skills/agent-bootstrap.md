@@ -36,12 +36,15 @@ names to the project):
 - **`index.md`** — the catalog: every spec doc with a one-line description
   and a recommended reading order; `AGENTS.md` points at it.
 - **`adr/`** — architecture decision records, one file per decision
-  (`NNNN-short-title.md`); `0000-adr-format.md` documents the format and
-  `conventions.md` the rule to record decisions there.
-- **Planned docs** (reference them from `AGENTS.md` as "planned but not yet
-  written"): `contribution.md` for the contribution workflow and `tooling.md`
-  for build/CI behavior. Until they exist, point agents at the repo's
-  existing `CONTRIBUTING.md`, `Makefile`, and CI workflows.
+  (`NNNN-short-title.md`, sequential from `0001`), in `spec/docs/adr/`.
+  The record format and supersession rules live in
+  `spec/skills/adr_tracking.md`; a decision is never deleted or
+  renumbered — a later change supersedes or revises the record.
+- **Topical docs** beyond the catalog: write docs that match the project,
+  not a fixed list — e.g. goals/overview, architecture, local dev-loop /
+  bootstrap, how to run tests and checks, and releasing if the project
+  ships. Name them after the project's existing conventions; the only
+  fixed names are `index.md` (catalog) and `plan.md` (open-task list).
 
 ### 3. Copy the Workflow Files
 
@@ -58,14 +61,40 @@ plan document `spec/docs/plan.md`, the reports under `spec/report/`, and
 the architecture decision records under `spec/docs/adr/`.
 Do not rename the files or the locations they reference.
 
+## Task and Report Lifecycle
+
+The open-task list (`spec/docs/plan.md`) and the session reports
+(`spec/report/`) follow a shared lifecycle.
+
+A plan record is a `## {title}` header, a `Status: new` line, a
+`Priority: N` line, the task body, and an optional `References:` line.
+`done` is not a plan status: when a task finishes, its record is removed
+from `plan.md` and archived into the report of the session that worked on
+it. A task leaves `plan.md` only when its work is complete and committed.
+`Priority: -1` marks a task deferred — it is never auto-picked; selection
+picks the highest-priority `new` record, ties breaking by file order.
+
+Reports live under `spec/report/<year>/<month>/<day>/report-<epoch>-
+<slug>.md` and open with `## Report on task: <title>`. A report carries
+`[open]`, `[acted]`, and `[needs-decision]` markers. Before the final
+commit of any task, reconcile markers: run
+`grep -rn "\[open\]|\[needs-decision\]" spec/report/` and mark `[acted]`
+any item this work resolved, in the same commit. Markers carry no commit
+hashes — resolution is traced via `git blame` or `git log -S`, never a
+report's own hash.
+
+Authoritative rules for each live in `spec/skills/task_tracking.md` and
+`spec/skills/report_tracking.md`; the above is only the summary agents
+need before they read those.
+
 ### 4. Write `AGENTS.md` at the Root
 
-Keep it short. State the repo purpose in one line, then list the `spec/docs/`
-files with a one-line description of what each covers, and instruct agents to
-read them before working. Also list the `spec/skills/` workflow files
-(`work.md`, `task_tracking.md`, `report_tracking.md`, `adr_tracking.md`) and
-instruct agents to read them. Mention planned docs and where to find the
-authoritative rules until they exist.
+Keep it short. State the repo purpose in one line, then point agents at
+`spec/docs/index.md` (the catalog of what each doc covers) and at
+`spec/skills/` (the workflow files: `work.md`, `task_tracking.md`,
+`report_tracking.md`, `adr_tracking.md`) and instruct them to read those
+before working. `spec/docs/index.md` and the `spec/skills/` files are the
+authoritative starting points.
 
 ## Docs and Implementation Sync
 
