@@ -27,38 +27,32 @@ names to the project):
 - **`overview.md`** — what the project is, its scope/content policy, and a
   file-by-file layout of the repository.
 - **`conventions.md`** — how the project's documents and code are structured
-  and formatted: naming, entry format, ordering rules, style rules, and the
-  ADR convention: the format is `adr/0000-adr-format.md` and the workflow
-  `spec/skills/adr_tracking.md`; every new decision with real alternatives
-  gets a numbered ADR at decision time.
+  and formatted: naming, entry format, ordering rules, and style rules.
 - **`plan.md`** — the open-task list (fixed location used by the copied
   workflow files; see step 3).
 - **`index.md`** — the catalog: every spec doc with a one-line description
   and a recommended reading order; `AGENTS.md` points at it.
-- **`adr/`** — architecture decision records, one file per decision
-  (`NNNN-short-title.md`, sequential from `0001`), in `spec/docs/adr/`.
-  The record format and supersession rules live in
-  `spec/skills/adr_tracking.md`; a decision is never deleted or
-  renumbered — a later change supersedes or revises the record.
 - **Topical docs** beyond the catalog: write docs that match the project,
   not a fixed list — e.g. goals/overview, architecture, local dev-loop /
   bootstrap, how to run tests and checks, and releasing if the project
   ships. Name them after the project's existing conventions; the only
   fixed names are `index.md` (catalog) and `plan.md` (open-task list).
+- **Settled constraints** — when a design decision has non-obvious rejected
+  alternatives an agent might otherwise reverse, record a short constraint
+  directly in the relevant topical doc (e.g. "Do not do X because Y").
+  Do not keep a separate decision-history directory.
 
 ### 3. Copy the Workflow Files
 
-The companion files `task_tracking.md`, `report_tracking.md`, `work.md`,
-and `adr_tracking.md` sit in the same directory as this prompt. Obtain
-them the same way you obtained this prompt: if it was given as a local
-file, copy from that directory; if it was fetched from a URL, fetch each
-companion from the same URL, replacing this prompt's filename with the
-companion's. Copy all four into the new project's `spec/skills/` (create
-the directory) verbatim.
+The companion files `task_tracking.md`, `report_tracking.md`, and `work.md`
+sit in the same directory as this prompt. Obtain them the same way you
+obtained this prompt: if it was given as a local file, copy from that
+directory; if it was fetched from a URL, fetch each companion from the same
+URL, replacing this prompt's filename with the companion's. Copy all three
+into the new project's `spec/skills/` (create the directory) verbatim.
 
 These files define the day-to-day workflow and use fixed locations: the
-plan document `spec/docs/plan.md`, the reports under `spec/report/`, and
-the architecture decision records under `spec/docs/adr/`.
+plan document `spec/docs/plan.md` and the reports under `spec/report/`.
 Do not rename the files or the locations they reference.
 
 ## Task and Report Lifecycle
@@ -92,9 +86,9 @@ need before they read those.
 Keep it short. State the repo purpose in one line, then point agents at
 `spec/docs/index.md` (the catalog of what each doc covers) and at
 `spec/skills/` (the workflow files: `work.md`, `task_tracking.md`,
-`report_tracking.md`, `adr_tracking.md`) and instruct them to read those
-before working. `spec/docs/index.md` and the `spec/skills/` files are the
-authoritative starting points.
+`report_tracking.md`) and instruct them to read those before working.
+`spec/docs/index.md` and the `spec/skills/` files are the authoritative
+starting points.
 
 ## Docs and Implementation Sync
 
@@ -120,10 +114,6 @@ and unmissable.
   design. If the repo has discrepancies (duplicated sections, TODOs, dead
   references), keep the docs clean and fix the discrepancies in follow-up
   work instead of documenting them as "known issues".
-- **Enforce an 88-character line cap** on markdown. Wrap at word boundaries;
-  never split an inline code span, URL, or link destination.
-- **Do not use tables** in markdown — convey information with bulleted lists
-  instead (tables cannot be wrapped to a line cap without breaking).
 - **Plain-text questions only.** When agents need input from the user, they
   must ask in plain text — never via predefined-option/dialog widgets or
   preset choice lists.

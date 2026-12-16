@@ -4,7 +4,6 @@ Study documents inside `spec/docs/` directory, this is collection of documents
 describing the current project.
 Read `spec/skills/task_tracking.md`.
 Read `spec/skills/report_tracking.md`.
-Read `spec/skills/adr_tracking.md`.
 The user may give you an ad-hoc task directly (work not listed in
 `spec/docs/plan.md`). If the user has not instructed you on what task to
 work, select one yourself from `spec/docs/plan.md` (the highest-priority
@@ -49,4 +48,7 @@ check whether the work made any document stale or inaccurate, update any
 stale document in the same change so the docs never lag behind the
 implementation, and ask the owner in plain text when a mismatch is
 ambiguous (for example, when it is unclear whether the code or the
-document reflects the intended behavior). Do not guess.
+document reflects the intended behavior). Do not guess. Settled
+constraints and rejected alternatives belong in the affected topical
+document and stay current with the design; do not keep a separate
+decision-history document.
