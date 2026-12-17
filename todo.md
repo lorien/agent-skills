@@ -7,3 +7,11 @@ Do both: backfill the conversation's major decisions as numbered ADRs now (they 
 After agent has done working on task, ask him to tell/note the decisions he made which he is not confident of.
 
 track "spec/ref/adr.md" with ADRs
+
+Maybe convention rule to not use tables in end-user markdown files
+
+.gitignore file with: 1) /var/ 2) /.env
+
+convention rule that local specific things like file/dir paths should not get commited
+
+include rules from ~/AGENTS.md into convention rules
