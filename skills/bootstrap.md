@@ -40,7 +40,6 @@ names to the project):
 - **Settled constraints** — when a design decision has non-obvious rejected
   alternatives an agent might otherwise reverse, record a short constraint
   directly in the relevant topical doc (e.g. "Do not do X because Y").
-  Do not keep a separate decision-history directory.
 
 ### 3. Copy the Workflow Files
 
